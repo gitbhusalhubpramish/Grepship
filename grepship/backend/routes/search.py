@@ -19,3 +19,13 @@ def searchlong():
 	users = mongo.db.users.find({"username": {"$regex": query, "$options": "i"}}, {"_id":0, "username":1, "profile_pic":1})
 
 	return jsonify({"users":users})
+
+@ser_bp.route("/addfriend")
+def addfriend():
+	query = request.args.get("u", "").strip()
+	if not u:
+		return jsonify({"error": "empty user"}), 400
+	user = mongo.db.users.findOne({"username":u})
+	if not user:
+		return jsonify({"error": "user not found"}), 404
+
