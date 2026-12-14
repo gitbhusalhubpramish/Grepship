@@ -77,6 +77,8 @@ def search():
 	print(usernames)
 	
 	users = mongo.db.users.find({"username":{"$in": list(usernames)}}, {"_id":0, "username":1, "profile_pic":1})
+	friends = {friend["username"]: friend["isread"] for friend in current_user["friends"]}
+	users = [{**user, "isread": friends[user["username"]]} for user in users]
 
 	return jsonify({"users": users, "success":True, "ok":True}), 200
 
