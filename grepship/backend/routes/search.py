@@ -28,4 +28,7 @@ def addfriend():
 	user = mongo.db.users.findOne({"username":u})
 	if not user:
 		return jsonify({"error": "user not found"}), 404
+	mongo.db.users.updateOne({"username":u}, {"$addToSet": {friends: query}})
+
+	return jsonify({"message": "success", "success": True}), 200
 
