@@ -32,7 +32,7 @@ def addfriend():
 	user = auth_user_by_session(session)
 	if not user:
 		return jsonify({"error": "user not found"}), 404
-	mongo.db.users.update_one({"username": query, "friends.username": {"$ne": user.username}, {"$push": {"friends": {"$each": [{"username": user.username, "isread":True}], "$position":0}}}})
+	mongo.db.users.update_one({"username": query, "friends.username": {"$ne": user["username"]}}, {"$push": {"friends": {"$each": [{"username": user["username"], "isread":True}], "$position":0}}})
 
 	return jsonify({"message": "success", "success": True}), 200
 
