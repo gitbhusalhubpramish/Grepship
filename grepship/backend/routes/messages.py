@@ -65,12 +65,16 @@ def search():
 	query = request.args.get("q", "").strip()
 	session = request.cookies.get("session_id")
 	current_user = auth_user_by_session(session)
-
+	#print(current_user)
 	if not query:
 		return jsonify({"error": "empty query"}), 400
-	chats = mongo.db.chats.find({"$and":[{"participants":current_user}, {"participants":{"$regex": query, "$options": "i"}}]}, {"participants":1, "_id":0})
+	chats = mongo.db.chats.find({"$and":[{"participants":current_user["username"]}, {"participants":{"$regex": query, "$options": "i"}}]}, {"participants":1, "_id":0})
+	#print(chats)
+	#print(chat["participants"] for chat in chats)
 	usernames = {user for chat in chats for user in chat["participants"]}
-	usernames.discard(current_user)
+	#print(usernames)
+	usernames.discard(current_user["username"])
+	print(usernames)
 	
 	users = mongo.db.users.find({"username":{"$in": list(usernames)}}, {"_id":0, "username":1, "profile_pic":1})
 
