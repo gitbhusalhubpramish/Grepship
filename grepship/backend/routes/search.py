@@ -1,5 +1,7 @@
 from flask import Blueprint, jsonify, request
 from extensions import mongo
+from utils.auth import auth_user_by_session
+
 
 ser_bp = Blueprint("search", __name__, url_prefix="/api/search")
 
@@ -23,12 +25,14 @@ def searchlong():
 @ser_bp.route("/addfriend")
 def addfriend():
 	query = request.args.get("u", "").strip()
-	if not u:
+	if not query:
 		return jsonify({"error": "empty user"}), 400
-	user = mongo.db.users.findOne({"username":u})
+	#user = mongo.db.users.find_one({"username":query})
+	session = request.cookies.get("session_id")
+	user = auth_user_by_session(session)
 	if not user:
 		return jsonify({"error": "user not found"}), 404
-	mongo.db.users.updateOne({"username":u}, {"$addToSet": {friends: query}})
+	mongo.db.users.update_one({"username": query, "friends.username": {"$ne": user.username}, {"$push": {"friends": {"$each": [{"username": user.username, "isread":True}], "$position":0}}}})
 
 	return jsonify({"message": "success", "success": True}), 200
 
