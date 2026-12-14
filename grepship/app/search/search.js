@@ -24,6 +24,13 @@ export default function Search(){
 		fetchdata()
 		
 	}, [query])
+	const addfriend= async (usr)=>{
+		const res = await fetch(`/api/search/addfriend?u=${usr}`)
+		const data = await res.json()
+		if (!data.success){
+			alert("cannot add friend")
+		}
+	}
 	return (
 		<div className="pt-30 h-screen w-screen bg-[#fff8e7]">
 			{users!==null ? (
@@ -32,7 +39,7 @@ export default function Search(){
 						<div key={index} className="font-bond w-full rounded-xl h-15 bg-[#ffffff] border-2 border-[#e4dfc9] flex items-center">
 							<img className="h-10 m-2 rounded-full aspect-square" src={user.profile_pic} alt="user"/>
 							{user.username}
-							<UserPlus className="relative ml-auto m-5"/>
+							<UserPlus className="relative ml-auto m-5 cursor-pointer" onClick={()=>addfriend(user.username)}/>
 						</div>
 					))}
 				</div>
