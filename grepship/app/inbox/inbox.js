@@ -97,6 +97,7 @@ export default function Inbox(){
 
 	return (<div className="pt-50 p-20 flex gap-4 bg-[#FFF8E7] h-screen">
 		<div className="w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
+			<div className="w-full h-10 mb-4 "><input className=" bg-[#FFEBC1] rounded-4xl w-full h-10 pl-3 border border-[#E4DFC9] focus:outline-none focus:border-[#E4DFD2] focus:bg-[#FFEFC5] focus:border-2"/></div>
 			{menu ? menu.map(item =>(
 				<div onClick={(e)=>setchat(item.username)} className="hover:cursor-pointer rounded-3xl h-14 p-2 flex gap-3 items-center bg-[#FFF1CC] hover:bg-[#FFEBC0] border border-[#E4DFC9] mb-5" key={item.username}>
 					<img className="h-10 rounded-full aspect-square" alt="user" src={item.profile_pic}/>
