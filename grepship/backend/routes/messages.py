@@ -39,7 +39,7 @@ def new_msg(data):
 	print(chat)
 
 	if chat:
-		mongo.db.chats.update_one({"_id": chat["_id"]}, {"$push": {"message": newmsg}})
+		mongo.db.chats.update_one({"_id": chat["_id"]}, {"$push": {"message": newmsg, "Isread": False}})
 	else:
 		mongo.db.chats.insert_one({"participants": [response["username"], reciver], "message": [newmsg]})
 
