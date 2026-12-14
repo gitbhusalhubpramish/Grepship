@@ -39,7 +39,7 @@ export default function Inbox(){
 		}
 		fetchdata()
 	},[])
-	useEffect(()={
+	useEffect(()=>{
 		const fetchdata = async ()=>{
 			try{
 				if(query!==""){
@@ -47,11 +47,26 @@ export default function Inbox(){
 					if (!res.ok){
 						console.log("err")
 					}
-					const res = await res.json()
+					const data = await res.json()
 					setmenu(data.users)
+				}else{
+					const res = await fetch("/api/inbox/menu")
+	                                if (!res.ok){
+        	                                console.log("err")
+                	                        console.log(res)
+                        	                return
+                                	}
+	                                const data = await res.json()
+        	                        //console.log("success")
+                	                //console.log(data)
+                        	        setmenu(data)
+
 				}
+			} catch (error){
+				console.log(error)
 			}
 		}
+		fetchdata()
 	}, [query])
 	useEffect(()=>{
 		const fetchdata = async ()=>{
