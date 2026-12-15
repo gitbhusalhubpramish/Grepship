@@ -10,6 +10,7 @@ export default function Inbox(){
 	const [chat, setchat] = useState(null)
 	const [showoption, setshowoption] = useState(false)
 	const [msg, setmsg] = useState("")
+	const [query, setquery] = useState("")
 	const chatref = useRef(null)
 	
 	useEffect(()=>{
@@ -38,6 +39,35 @@ export default function Inbox(){
 		}
 		fetchdata()
 	},[])
+	useEffect(()=>{
+		const fetchdata = async ()=>{
+			try{
+				if(query!==""){
+					const res = await fetch(`/api/inbox/search?q=${query}`)
+					if (!res.ok){
+						console.log("err")
+					}
+					const data = await res.json()
+					setmenu(data.users)
+				}else{
+					const res = await fetch("/api/inbox/menu")
+	                                if (!res.ok){
+        	                                console.log("err")
+                	                        console.log(res)
+                        	                return
+                                	}
+	                                const data = await res.json()
+        	                        //console.log("success")
+                	                //console.log(data)
+                        	        setmenu(data)
+
+				}
+			} catch (error){
+				console.log(error)
+			}
+		}
+		fetchdata()
+	}, [query])
 	useEffect(()=>{
 		const fetchdata = async ()=>{
 			try{
@@ -97,6 +127,7 @@ export default function Inbox(){
 
 	return (<div className="pt-50 p-20 flex gap-4 bg-[#FFF8E7] h-screen">
 		<div className="w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
+			<div className="w-full h-10 mb-4 "><input className=" bg-[#FFEBC1] rounded-4xl w-full h-10 pl-3 border border-[#E4DFC9] focus:outline-none focus:border-[#E4DFD2] focus:bg-[#FFEFC5] focus:border-2" onChange={(e)=>setquery(e.target.value)}/></div>
 			{menu ? menu.map(item =>(
 				<div onClick={(e)=>setchat(item.username)} className="hover:cursor-pointer rounded-3xl h-14 p-2 flex gap-3 items-center bg-[#FFF1CC] hover:bg-[#FFEBC0] border border-[#E4DFC9] mb-5" key={item.username}>
 					<img className="h-10 rounded-full aspect-square" alt="user" src={item.profile_pic}/>

@@ -39,7 +39,7 @@ def new_msg(data):
 	print(chat)
 
 	if chat:
-		mongo.db.chats.update_one({"_id": chat["_id"]}, {"$push": {"message": newmsg}})
+		mongo.db.chats.update_one({"_id": chat["_id"]}, {"$push": {"message": newmsg, "Isread": False}})
 	else:
 		mongo.db.chats.insert_one({"participants": [response["username"], reciver], "message": [newmsg]})
 
@@ -65,14 +65,20 @@ def search():
 	query = request.args.get("q", "").strip()
 	session = request.cookies.get("session_id")
 	current_user = auth_user_by_session(session)
-
+	#print(current_user)
 	if not query:
 		return jsonify({"error": "empty query"}), 400
-	chats = mongo.db.chats.find({"$and":[{"participants":current_user}, {"participants":{"$regex": query, "$options": "i"}}]}, {"participants":1, "_id":0})
+	chats = mongo.db.chats.find({"$and":[{"participants":current_user["username"]}, {"participants":{"$regex": query, "$options": "i"}}]}, {"participants":1, "_id":0})
+	#print(chats)
+	#print(chat["participants"] for chat in chats)
 	usernames = {user for chat in chats for user in chat["participants"]}
-	usernames.discard(current_user)
+	#print(usernames)
+	usernames.discard(current_user["username"])
+	print(usernames)
 	
 	users = mongo.db.users.find({"username":{"$in": list(usernames)}}, {"_id":0, "username":1, "profile_pic":1})
+	friends = {friend["username"]: friend["isread"] for friend in current_user["friends"]}
+	users = [{**user, "isread": friends[user["username"]]} for user in users]
 
 	return jsonify({"users": users, "success":True, "ok":True}), 200
 
