@@ -23,7 +23,7 @@ export default function ProfilePage({username}){
 	},[])
 	useEffect(()=>{
 		const fetchdata= async ()=>{
-			const res = await fetch(`/api/users/${username}`)
+			const res = await fetch(`/api/user/${username}`)
 			const data = await res.json()
 			if (!res.ok){
 				console.log(res)
@@ -31,6 +31,7 @@ export default function ProfilePage({username}){
 			}
 			setuserdta(data.user)
 		}
+		fetchdata()
 	},[username])
 	//console.log(username)
 	return (
