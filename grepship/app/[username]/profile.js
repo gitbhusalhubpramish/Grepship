@@ -2,6 +2,7 @@
 import {useState, useEffect} from "react"
 import {notFound} from "next/navigation"
 import {UserPlus} from "lucide-react"
+import Link from "next/link"
 export default function ProfilePage({username}){
 	
 	const [userdta, setuserdta] = useState(null)
@@ -37,6 +38,13 @@ export default function ProfilePage({username}){
 		}
 		fetchdata()
 	},[username])
+	const addfriend = async ()=>{
+		const res = await fetch(`/api/search/addfriend?u=${username}`)
+		const data = await res.json()
+		if (!data.success){
+			alert("cannot add friend")
+		}
+	}
 	//console.log(username)
 	return (
 		<div className="pt-50 p-20 bg-[#FFF8E7] min-h-screen h-auto w-full flex overflow-auto gap-5">
@@ -51,11 +59,11 @@ export default function ProfilePage({username}){
 				<div className="flex items-center">
 					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
-					<UserPlus className="ml-auto cursor-pointer relative"/>
+					<Link className="ml-auto cursor-pointer relative" href={`/inbo`}><UserPlus onClick={()=>addfriend()}/></Link>
 				</div>
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div>
-					{userdta.socials ? Object.entries(userdta.socials).map(([key, value])=>(
+					{userdta?.socials ? Object.entries(userdta.socials).map(([key, value])=>(
 						<a key={key} href={value}>{key}</a>
 					)) : <div className="flex items-center justify-center text-gray-500">{username} doesn't have any social account linked</div>}
 				</div>
