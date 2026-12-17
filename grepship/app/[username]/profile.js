@@ -1,6 +1,7 @@
 "use client"
 import {useState, useEffect} from "react"
 import {notFound} from "next/navigation"
+import {UserPlus} from "lucide-react"
 export default function ProfilePage({username}){
 	
 	const [userdta, setuserdta] = useState(null)
@@ -25,11 +26,14 @@ export default function ProfilePage({username}){
 		const fetchdata= async ()=>{
 			const res = await fetch(`/api/user/${username}`)
 			const data = await res.json()
+			console.log(res)
+			console.log(data)
 			if (!res.ok){
 				console.log(res)
 				return
 			}
-			setuserdta(data.user)
+			
+			setuserdta(data)
 		}
 		fetchdata()
 	},[username])
@@ -44,11 +48,12 @@ export default function ProfilePage({username}){
 				</div>
 			)}
 			<div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
-				<div className="flex">
-					<div><img src={userdta?.profile_pic} alt="user"/></div>
-					<div>{username}</div>
+				<div className="flex items-center">
+					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
+					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
+					<UserPlus className="ml-auto cursor-pointer relative"/>
 				</div>
-				<div className=""><div>{userdta?.friends.length()} friends</div></div>
+				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 
 			</div>
 		</div>
