@@ -54,7 +54,11 @@ export default function ProfilePage({username}){
 					<UserPlus className="ml-auto cursor-pointer relative"/>
 				</div>
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
-
+				<div>
+					{userdta.socials ? Object.entries(userdta.socials).map(([key, value])=>(
+						<a key={key} href={value}>{key}</a>
+					)) : <div className="flex items-center justify-center text-gray-500">{username} doesn't have any social account linked</div>}
+				</div>
 			</div>
 		</div>
 	)
