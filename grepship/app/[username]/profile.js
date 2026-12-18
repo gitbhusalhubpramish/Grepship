@@ -59,8 +59,9 @@ export default function ProfilePage({username}){
 				<div className="flex items-center">
 					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
-					<Link className="ml-auto cursor-pointer relative" href={`/inbo`}><UserPlus onClick={()=>addfriend()}/></Link>
+					<Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>
 				</div>
+				{userdta?.bio && <p className="ml-30">{userdta.bio}</p>}
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div>
 					{userdta?.socials ? Object.entries(userdta.socials).map(([key, value])=>(
