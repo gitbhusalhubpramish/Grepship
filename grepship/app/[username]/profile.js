@@ -66,8 +66,9 @@ export default function ProfilePage({username}){
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials ? Object.entries(userdta.socials).map(([key, value])=>(
-						<img src={`https://www.google.com/s2/favicons?domain=${URL(value.includes("://") ? url : `http://${value}`).origin}&sz=128`} /><a className="ml-30 m-3 block" key={key} href={value}>{key}</a>
+						<div key={key} className=""><img src={`https://www.google.com/s2/favicons?domain=${new URL(value.includes("://") ? url : `http://${value}`).origin}&sz=128`} /><a className="ml-30 m-3" href={value}>{key}</a></div>
 					)) : <div className="flex items-center justify-center text-gray-500">{username} doesn't have any social account linked</div>}
+					{username === user?.username && <form className="flex h-10 w-full py-3 px-2 bg-gray-300 rounded-lg gap-2"><input placeholder="Title" className="w-1/3 h-full"/><input placeholder="link" className="flex-1 h-full"/></form>}
 				</div>
 			</div>}
 		</div>
