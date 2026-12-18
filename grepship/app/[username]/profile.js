@@ -7,6 +7,7 @@ export default function ProfilePage({username}){
 	
 	const [userdta, setuserdta] = useState(null)
 	const [user, setuser] = useState(null)
+	const [menu, setmenu] = useState(0)
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -55,7 +56,7 @@ export default function ProfilePage({username}){
 					<div className="h-12 w-full rounded-2xl bg-[#E8F0D8] border border-[#D5DFC2] flex items-center p-5">Logout</div>
 				</div>
 			)}
-			<div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
+			{(menu===0 || username!==user.username) && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 				<div className="flex items-center">
 					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
@@ -65,10 +66,10 @@ export default function ProfilePage({username}){
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials ? Object.entries(userdta.socials).map(([key, value])=>(
-						<a className="ml-30 m-3 block" key={key} href={value}>{key}</a>
+						<img src={`https://www.google.com/s2/favicons?domain=${URL(value.includes("://") ? url : `http://${value}`).origin}&sz=128`} /><a className="ml-30 m-3 block" key={key} href={value}>{key}</a>
 					)) : <div className="flex items-center justify-center text-gray-500">{username} doesn't have any social account linked</div>}
 				</div>
-			</div>
+			</div>}
 		</div>
 	)
 }
