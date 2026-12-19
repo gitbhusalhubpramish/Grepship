@@ -6,7 +6,7 @@ usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
 @usr_bp.route("/<username>")
 def getdata(username):
-	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1})
+	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1})
 	if not user:
 		return jsonify({"error": "user not found"}), 404
 	friends = [friend["username"] for friend in user["friends"]]
