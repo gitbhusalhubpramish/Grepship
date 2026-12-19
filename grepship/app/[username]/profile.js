@@ -8,6 +8,8 @@ export default function ProfilePage({username}){
 	const [userdta, setuserdta] = useState(null)
 	const [user, setuser] = useState(null)
 	const [menu, setmenu] = useState(0)
+	const [sslttl, setsslttl] = useState("")
+	const [ssllnk, setssllnk] = useState("")
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -46,6 +48,11 @@ export default function ProfilePage({username}){
 			alert("cannot add friend")
 		}
 	}
+	
+	const addmedia =(e)=>{
+		e.preventDefault()
+		setuserdta((prv)=>({...prv, socials:{...prv.social,[sslttl]: ssllnk}}))
+	}
 	//console.log(username)
 	return (
 		<div className="pt-50 p-20 bg-[#FFF8E7] min-h-screen h-auto w-full flex overflow-auto gap-5">
@@ -66,9 +73,9 @@ export default function ProfilePage({username}){
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials ? Object.entries(userdta.socials).map(([key, value])=>(
-						<div key={key} className=""><img src={`https://www.google.com/s2/favicons?domain=${new URL(value.includes("://") ? url : `http://${value}`).origin}&sz=128`} /><a className="ml-30 m-3" href={value}>{key}</a></div>
+						<div key={key} className="flex items-center ml-30 m-3 flex"><img className="h-7 w-7" src={`https://www.google.com/s2/favicons?domain=${new URL(value.includes("://") ? value : `http://${value}`).hostname}&sz=10`} /><a className="m-1" href={value}>{key}</a></div>
 					)) : <div className="flex items-center justify-center text-gray-500">{username} doesn't have any social account linked</div>}
-					{username === user?.username && <form className="flex h-10 w-full py-3 px-2 bg-gray-300 rounded-lg gap-2"><input placeholder="Title" className="w-1/3 h-full"/><input placeholder="link" className="flex-1 h-full"/></form>}
+					{username === user?.username && <form className="flex flex-col items-end" onSubmit={(e)=>{addmedia(e)}}><div className="flex h-10 w-full py-2 px-2 bg-gray-300 rounded-lg gap-2"><input onChange={(e)=>{setsslttl(e.target.value)}} value={sslttl} placeholder="Title" className="w-1/3 h-full border border-gray-400 rounded-lg focus:outline-none focus:border-gray-500"/><input onChange={(e)=>{setssllnk(e.target.value)}} value={ssllnk} placeholder="link" className="focus:outline-none focus:border-gray-500 border border-gray-400 rounded-lg flex-1 h-full"/></div> <input className="bg-green-500 w-20 h-10 p-1 mt-2 rounded-xl cursor-pointer" type="submit" value="+ Add"/></form>}
 				</div>
 			</div>}
 		</div>
