@@ -1,7 +1,7 @@
 "use client"
 import {useState, useEffect} from "react"
 import {notFound} from "next/navigation"
-import {UserPlus,Trash} from "lucide-react"
+import {UserPlus,Trash, SquarePen} from "lucide-react"
 import Link from "next/link"
 export default function ProfilePage({username}){
 	
@@ -10,6 +10,7 @@ export default function ProfilePage({username}){
 	const [menu, setmenu] = useState(0)
 	const [sslttl, setsslttl] = useState("")
 	const [ssllnk, setssllnk] = useState("")
+	const [editbio, seteditbio] = useState(false)
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -82,7 +83,8 @@ export default function ProfilePage({username}){
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
-				{userdta?.bio && <p className="ml-30">{userdta.bio}</p>}
+				{userdta?.bio && username!==user.username && <p className="ml-30">{userdta.bio}</p>}
+				{username===user?.username && (editbio ? <form className="flex flex-col justify-end h-30"><input className="w-full h-10 w-full" maxLength={150}/><p>{userdta?.bio?.length||0}/150</p><input type="submit" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen/></div>)}
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials && Object.keys(userdta.socials).length>0 ? Object.entries(userdta?.socials).map(([key, value])=>(
