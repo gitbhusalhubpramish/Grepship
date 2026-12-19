@@ -12,3 +12,20 @@ def getdata(username):
 	friends = [friend["username"] for friend in user["friends"]]
 	user["friends"] = friends
 	return jsonify(user), 200
+
+@usr_bp.route("/<username>/ssl", methods="POST")
+def ssl(username):
+	try:
+		data = request.get_json(silent=True)
+		if not data:
+			return jsonify({"success": False, "error": "Invalid JSON body"}), 400
+
+		session = request.cookies.get("session_id")
+		if not session:
+			return jsonify({"error": "Unauthorized"}), 401
+		currentusr = auth_user_by_session(session)
+		if username != currentusr:
+			return jsonify({"error":"forbidden"}), 403
+		mongo.db.users.update_one({"username":username}, {"$set":{f"socials.{data.sslttl}": data.ssllnk}})
+		return jsonify({"message":"Success", "success":True}), 200
+
