@@ -13,7 +13,7 @@ def getdata(username):
 	user["friends"] = friends
 	return jsonify(user), 200
 
-@usr_bp.route("/<username>/ssl", methods=["POST"])
+@usr_bp.route("/<username>/ssl", methods=["POST", "DELETE"])
 def ssl(username):
 	try:
 		data = request.get_json(silent=True)
@@ -26,7 +26,10 @@ def ssl(username):
 		currentusr = auth_user_by_session(session)
 		if username != currentusr["username"]:
 			return jsonify({"error":"forbidden"}), 403
-		mongo.db.users.update_one({"username":username}, {"$set":{f"socials.{data['sslttl']}": data["ssllnk"]}})
+		if request.method == "POST":
+			mongo.db.users.update_one({"username":username}, {"$set":{f"socials.{data['sslttl']}": data["ssllnk"]}})
+		elif request.method == "DELETE":
+			mongo.db.users.update_one({"username": username}, {"$unset":{f"socials.{data['sslttl']}": ""}})
 		return jsonify({"message":"Success", "success":True}), 200
 	except Exception as e:
 		print(e)
