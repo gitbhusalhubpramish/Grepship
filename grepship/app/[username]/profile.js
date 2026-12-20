@@ -56,7 +56,7 @@ export default function ProfilePage({username}){
 	
 	const addmedia =async (e)=>{
 		e.preventDefault()
-		setuserdta((prv)=>({...prv, socials:{...prv.social,[sslttl]: ssllnk}}))
+		setuserdta((prv)=>({...prv, socials:{...prv.socials,[sslttl]: ssllnk}}))
 		const res = await fetch(`/api/user/${username}/ssl`, {method:"POST", headers:{"Content-Type": "application/json",}, body:JSON.stringify({ssllnk:ssllnk, sslttl:sslttl})})
 		if (!res.ok){
 			alert("Something Went Wrong")
