@@ -11,6 +11,7 @@ export default function ProfilePage({username}){
 	const [sslttl, setsslttl] = useState("")
 	const [ssllnk, setssllnk] = useState("")
 	const [editbio, seteditbio] = useState(false)
+	const [bio, setbio] = useState("")
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -39,6 +40,9 @@ export default function ProfilePage({username}){
 			}
 			
 			setuserdta(data)
+			if (data.bio){
+				setbio(data.bio)
+			}
 		}
 		fetchdata()
 	},[username])
@@ -84,7 +88,7 @@ export default function ProfilePage({username}){
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
 				{userdta?.bio && username!==user.username && <p className="ml-30">{userdta.bio}</p>}
-				{username===user?.username && (editbio ? <form className="flex flex-col justify-end h-30"><input className="w-full h-10 w-full" maxLength={150}/><p>{userdta?.bio?.length||0}/150</p><input type="submit" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen/></div>)}
+				{username===user?.username && (editbio ? <form className="flex flex-col items-end h-30"><input className="w-full h-7 bg-gray-300 focus:outline-none focus:border-gray-500 border-gray-400 rounded-lg border pl-1 m-2" maxLength={150} value={bio} onChange={(e)=>setbio(e.target.value)}/><p>{bio.length||0}/150</p><input type="submit" className="bg-green-500 p-2 rounded-xl w-17" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen onClick={()=>seteditbio(!editbio)} className="cursor-pointer"/></div>)}
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials && Object.keys(userdta.socials).length>0 ? Object.entries(userdta?.socials).map(([key, value])=>(
