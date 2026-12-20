@@ -116,7 +116,7 @@ export default function ProfilePage({username}){
 				</div>
 			</div>}
 			{menu === 1 && username===user?.username && <form className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
-				<div className="flex gap-2"><p>Backup Email</p> {editmail ? (<p className="bg-gray-300 rounded-lg border border-gray-400 pl-1">{mail || "None"}</p>) : (<input className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400" value={mail} onChange={(e)=>setmail(e.target.value)}/>) } <SquarePen onClick={()=>seteditmail(!editmail)}/></div>
+				<div className="flex gap-2"><p>Backup Email</p> {!editmail ? (<p className="bg-gray-300 rounded-lg border border-gray-400 pl-1 flex-1 text-gray-500">{mail || "None"}</p>) : (<input className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400" value={mail} onChange={(e)=>setmail(e.target.value)}/>) } <SquarePen onClick={()=>seteditmail(!editmail)}/></div>
 			</form>}
 			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 
