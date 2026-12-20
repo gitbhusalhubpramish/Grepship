@@ -117,6 +117,7 @@ export default function ProfilePage({username}){
 			</div>}
 			{menu === 1 && username===user?.username && <form className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 				<div className="flex gap-2"><p>Backup Email</p> {!editmail ? (<p className="bg-gray-300 rounded-lg border border-gray-400 pl-1 flex-1 text-gray-500">{mail || "None"}</p>) : (<input className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400" value={mail} onChange={(e)=>setmail(e.target.value)}/>) } <SquarePen onClick={()=>seteditmail(!editmail)}/></div>
+				<div className="flex items-center mt-4"><label>Enable 2FA</label> <label className=" ml-7 relative inline-flex items-center cursor-pointer"> <input type="checkbox" className="sr-only peer"/> <div className="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label></div>
 			</form>}
 			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 
