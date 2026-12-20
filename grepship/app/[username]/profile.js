@@ -12,6 +12,14 @@ export default function ProfilePage({username}){
 	const [ssllnk, setssllnk] = useState("")
 	const [editbio, seteditbio] = useState(false)
 	const [bio, setbio] = useState("")
+	const [editmail, seteditmail] = useState(false)
+	//const [editphone, seteditphone] = useState(false)
+	const [edit2fa, setedit2fa] = useState(false)
+	const [editpass, seteditpass] = useState(false)
+	const [mail, setmail] = useState("")
+	const [tfa, settfa] = useState(false)
+	//const [phone, setphone] = useState("")
+	const [pass, setpass] = useState("")
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -97,7 +105,7 @@ export default function ProfilePage({username}){
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
-				{userdta?.bio && username!==user.username && <p className="ml-30">{userdta.bio}</p>}
+				{userdta?.bio && username!==user?.username && <p className="ml-30">{userdta.bio}</p>}
 				{username===user?.username && (editbio ? <form onSubmit={(e)=>savebio(e)} className="flex flex-col items-end h-30"><input className="w-full h-7 bg-gray-300 focus:outline-none focus:border-gray-500 border-gray-400 rounded-lg border pl-1 m-2" maxLength={150} value={bio} onChange={(e)=>setbio(e.target.value)}/><p>{bio.length||0}/150</p><input type="submit" className="bg-green-500 p-2 rounded-xl w-17 cursor-pointer" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen onClick={()=>seteditbio(!editbio)} className="cursor-pointer"/></div>)}
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
@@ -107,6 +115,12 @@ export default function ProfilePage({username}){
 					{username === user?.username && <form className="flex flex-col items-end" onSubmit={(e)=>{addmedia(e)}}><div className="flex h-10 w-full py-2 px-2 bg-gray-300 rounded-lg gap-2"><input onChange={(e)=>{setsslttl(e.target.value)}} value={sslttl} placeholder="Title" required className="w-1/3 h-full border border-gray-400 rounded-lg focus:outline-none focus:border-gray-500"/><input required onChange={(e)=>{setssllnk(e.target.value)}} value={ssllnk} placeholder="link" className="focus:outline-none focus:border-gray-500 border border-gray-400 rounded-lg flex-1 h-full"/></div> <input className="bg-green-500 w-20 h-10 p-1 mt-2 rounded-xl cursor-pointer" type="submit" value="+ Add"/></form>}
 				</div>
 			</div>}
+			{menu === 1 && username===user?.username && <form className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
+				<div className="flex gap-2"><p>Backup Email</p> {editmail ? (<p className="bg-gray-300 rounded-lg border border-gray-400 pl-1">{mail || "None"}</p>) : (<input className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400" value={mail} onChange={(e)=>setmail(e.target.value)}/>) } <SquarePen onClick={()=>seteditmail(!editmail)}/></div>
+			</form>}
+			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
+
+                        </div>}
 		</div>
 	)
 }
