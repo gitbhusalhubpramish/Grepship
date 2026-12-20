@@ -91,7 +91,7 @@ export default function ProfilePage({username}){
 					<div className="h-12 w-full rounded-2xl bg-[#E8F0D8] border border-[#D5DFC2] flex items-center p-5">Logout</div>
 				</div>
 			)}
-			{(menu===0 || username!==user.username) && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
+			{(menu===0 || username!==user?.username) && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 				<div className="flex items-center">
 					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
