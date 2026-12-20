@@ -75,6 +75,11 @@ export default function ProfilePage({username}){
 		e.preventDefault()
 		setuserdta((prv)=>({...prv, bio:bio}))
 		seteditbio(false)
+		const res = await fetch(`/api/user/${username}/bio`, {method:"POST", headers: {"Content-Type": "application/json"}, body:JSON.stringify({bio})})
+		const data = await res.json()
+		if(!res.ok){
+			alert(data.error || "something went wrong")
+		}
 	}
 	//console.log(username)
 	return (
