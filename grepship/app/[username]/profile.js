@@ -71,6 +71,11 @@ export default function ProfilePage({username}){
 			alert("Something went wrong")
 		}
 	}
+	const savebio = async (e)=>{
+		e.preventDefault()
+		setuserdta((prv)=>({...prv, bio:bio}))
+		seteditbio(false)
+	}
 	//console.log(username)
 	return (
 		<div className="pt-50 p-20 bg-[#FFF8E7] min-h-screen h-auto w-full flex overflow-auto gap-5">
@@ -88,7 +93,7 @@ export default function ProfilePage({username}){
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
 				{userdta?.bio && username!==user.username && <p className="ml-30">{userdta.bio}</p>}
-				{username===user?.username && (editbio ? <form className="flex flex-col items-end h-30"><input className="w-full h-7 bg-gray-300 focus:outline-none focus:border-gray-500 border-gray-400 rounded-lg border pl-1 m-2" maxLength={150} value={bio} onChange={(e)=>setbio(e.target.value)}/><p>{bio.length||0}/150</p><input type="submit" className="bg-green-500 p-2 rounded-xl w-17" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen onClick={()=>seteditbio(!editbio)} className="cursor-pointer"/></div>)}
+				{username===user?.username && (editbio ? <form onSubmit={(e)=>savebio(e)} className="flex flex-col items-end h-30"><input className="w-full h-7 bg-gray-300 focus:outline-none focus:border-gray-500 border-gray-400 rounded-lg border pl-1 m-2" maxLength={150} value={bio} onChange={(e)=>setbio(e.target.value)}/><p>{bio.length||0}/150</p><input type="submit" className="bg-green-500 p-2 rounded-xl w-17 cursor-pointer" value="save"/></form> : <div className="flex justify-center"><p>{userdta?.bio || "No bio"}</p> <SquarePen onClick={()=>seteditbio(!editbio)} className="cursor-pointer"/></div>)}
 				<div className="underline decoration-dotted ml-30"><div>{userdta?.friends.length} friends</div></div>
 				<div className="border-t-1 border-gray-300 mt-3">
 					{userdta?.socials && Object.keys(userdta.socials).length>0 ? Object.entries(userdta?.socials).map(([key, value])=>(
