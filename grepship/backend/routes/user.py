@@ -1,6 +1,8 @@
 from flask import Blueprint, jsonify, request, session, make_response
 from extensions import socketio, mongo
 from utils.auth import auth_user_by_session
+from utils.redis import redis_client
+import secrets
 
 usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
@@ -56,3 +58,21 @@ def bio(username):
 	except Exception as e:
 		print(e)
 		return jsonify({"message": "something went wrong"}), 500
+
+@usr_bp.route("/<username/saveconfig")
+def saveconfig(username):
+	try:
+		data = request.get_json(silent=True)
+		if not data:
+			return jsonify({"success": False, "error": "Invalid JSON"}), 400
+		session = request.cookies.get("session_id")
+		if not session:
+			return jsonify({"error": "Unauthorized"}), 401
+		currentusr = auth_user_by_session(session)
+		if username!=currentusr["username"]:
+			return jsonify({"error":"forbidden"}), 403
+		conf = {}
+		if data.mail && data.mail!= currentusr.email:
+			otp= secrets.randbelow(900000)+100000
+			redis_client.setex(f"configemail{data.mail}", 10*60*60, otp)
+			return jsonify({"message":"otp saved - to send a mail it's not developed yet"})
