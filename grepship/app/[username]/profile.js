@@ -126,7 +126,7 @@ export default function ProfilePage({username}){
 				<div className="w-full flex items-center mt-4"><label>Enable 2FA</label> <label className=" ml-7 relative inline-flex items-center cursor-pointer"> <input type="checkbox" value={tfa} onChange={()=>settfa(!tfa)} className="sr-only peer"/> <div className="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label></div>
 				<div className="w-full my-2 flex gap-2"><p>Change password</p> <input value={pass} onChange={(e)=>setpass(e.target.value)} type="password" className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400"/></div>
 				{!mail && <p className="w-full text-xs text-red-500 bg-red-300 border border-red-500 m-1 rounded-md p-1 text-center">Backup profile required</p>}
-				<div className="w-full text-sm text-center"><Link href="/verconfig" className="text-blue-500 underline">Click here</Link> to conform your config details</div>
+				<div className="bg-green-300 my-2 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center"><Link href="/verconfig" className="text-teal-600 underline">Click here</Link> to conform your config details</div>
 				<input type="submit" value="submit" className="w-20 p-2 bg-green-500 cursor-pointer rounded-xl m-5"/>
 			</form>}
 			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
