@@ -2,7 +2,9 @@ from flask import Blueprint, jsonify, request, session, make_response
 from extensions import socketio, mongo
 from utils.auth import auth_user_by_session
 from utils.redis import redis_client
+from utils.security import hash_password, verify_password
 import secrets
+import json
 
 usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
@@ -59,7 +61,7 @@ def bio(username):
 		print(e)
 		return jsonify({"message": "something went wrong"}), 500
 
-@usr_bp.route("/<username/saveconfig")
+@usr_bp.route("/<username>/saveconfig", methods=["POST"])
 def saveconfig(username):
 	try:
 		data = request.get_json(silent=True)
@@ -72,7 +74,20 @@ def saveconfig(username):
 		if username!=currentusr["username"]:
 			return jsonify({"error":"forbidden"}), 403
 		conf = {}
-		if data.mail && data.mail!= currentusr.email:
+		print(currentusr)
+		if data["mail"] and data["mail"]!= currentusr["email"]:
 			otp= secrets.randbelow(900000)+100000
-			redis_client.setex(f"configemail{data.mail}", 10*60*60, otp)
+			redis_client.set(f"configemail{username}", json.dumps({"otp":otp, "email": data["mail"]}), ex=10*60*60)
 			return jsonify({"message":"otp saved - to send a mail it's not developed yet"})
+		otp = secrets.randbelow(900000)+100000
+		if data["tfa"] and data["tfa"] != currentusr["tfa"]:
+			conf["tfa"] = {"tfa": data.tfa}
+		if data["pass"] and verify_password(data["pass"], currentusr["password_hash"]):
+			conf["pass"] = {"password_hash": hash_password(data["pass"])}
+		if conf:
+			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60*60)
+	except Exception as e:
+                print(e)
+                return jsonify({"message": "something went wrong"}), 500
+
+
