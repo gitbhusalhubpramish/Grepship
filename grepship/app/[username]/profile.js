@@ -125,6 +125,10 @@ export default function ProfilePage({username}){
 				conf.tfa = tfa
 			}
 		}
+		if (!conf){
+			seterror("please fill anything")
+			return
+		}
 		const res = await fetch(`/api/user/${username}/saveconfig`, {method:'POST', headers:{'Content-Type': 'application/json',}, body:JSON.stringify(conf)})
 		const data = await res.json()
 		
