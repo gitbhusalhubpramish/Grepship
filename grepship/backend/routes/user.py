@@ -3,6 +3,7 @@ from extensions import socketio, mongo
 from utils.auth import auth_user_by_session
 from utils.redis import redis_client
 from utils.security import hash_password, verify_password
+from utils.email import sendotp
 import secrets
 import json
 
@@ -78,8 +79,11 @@ def saveconfig(username):
 		if data["mail"] and data["mail"]!= currentusr["email"]:
 			otp= secrets.randbelow(900000)+100000
 			redis_client.set(f"configemail{username}", json.dumps({"otp":otp, "email": data["mail"]}), ex=10*60*60)
-			return jsonify({"message":"otp saved - to send a mail it's not developed yet"})
+			sendotp(data["mail"], otp)
+			return jsonify({"message":"otp sent"}), 200
 		otp = secrets.randbelow(900000)+100000
+		if not currentusr["email"]:
+			return jsonify({"error": "Backup email required"}), 403
 		if data["tfa"] and data["tfa"] != currentusr["tfa"]:
 			conf["tfa"] = {"tfa": data.tfa}
 		if data["pass"] and verify_password(data["pass"], currentusr["password_hash"]):

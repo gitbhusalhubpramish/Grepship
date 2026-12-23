@@ -1,14 +1,14 @@
-import redis
+import resend
 import os
 from dotenv import load_dotenv
-form pathlib import Path
+from pathlib import Path
 
 load_dotenv(Path(__file__).resolve().parent.parent.parent/".env")
 resend.api_key = os.getenv("RESEND_API_KEY")
 
 def send_email(to, subject, html):
-	params = {"from": "Grepship <onboarding@resend.dev", "to": [to], "subject": subject, "html": html}
-	return redis.Emails.send(params)
+	params = {"from": "Grepship <onboarding@resend.dev>", "to": [to], "subject": subject, "html": html}
+	return resend.Emails.send(params)
 
 def sendotp(to, otp):
 	html = f"""
