@@ -6,6 +6,7 @@ from utils.security import hash_password, verify_password
 from utils.email import sendotp
 import secrets
 import json
+import traceback
 
 usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
@@ -65,6 +66,8 @@ def bio(username):
 @usr_bp.route("/<username>/saveconfig", methods=["POST"])
 def saveconfig(username):
 	try:
+		print(request.content_type)
+		print(request.get_data(as_text=True))
 		data = request.get_json(silent=True)
 		if not data:
 			return jsonify({"success": False, "error": "Invalid JSON"}), 400
@@ -91,8 +94,10 @@ def saveconfig(username):
 			conf["pass"] = {"password_hash": hash_password(data["pass"])}
 		if conf:
 			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60*60)
+		return jsonify({"success": True, "message": "otp sent"}), 200
 	except Exception as e:
-                print(e)
-                return jsonify({"message": "something went wrong"}), 500
+		traceback.print_exc()
+		print(e)
+		return jsonify({"error": "something went wrong"}), 500
 
 

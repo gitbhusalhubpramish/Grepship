@@ -104,10 +104,15 @@ export default function ProfilePage({username}){
 	//console.log(username)
 	const saveconfig= async (e)=>{
 		e.preventDefault()
+		seterror("")
+		setmessage("")
 		const conf = {}
 		if (!(userdta?.email || mail)){
 			seterror("Backup account required")
 			return
+		}
+		if (userdta?.email!== mail){
+			conf.mail = mail
 		}
 		if (mail && (tfa!=(userdta?.tfa || false) || pass)){
 			seterror("Only mail must be verified first")
@@ -116,7 +121,7 @@ export default function ProfilePage({username}){
 			if(pass){
 				conf.pass = pass
 			}
-			if (tfa!=userdta?.tfa){
+			if (tfa!=(userdta?.tfa||false)){
 				conf.tfa = tfa
 			}
 		}
