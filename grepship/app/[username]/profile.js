@@ -126,7 +126,7 @@ export default function ProfilePage({username}){
 			}
 		}
 		if (!conf){
-			seterror("please fill anything")
+			seterror("please fill somethingthing")
 			return
 		}
 		const res = await fetch(`/api/user/${username}/saveconfig`, {method:'POST', headers:{'Content-Type': 'application/json',}, body:JSON.stringify(conf)})
@@ -166,7 +166,7 @@ export default function ProfilePage({username}){
 			</div>}
 			{menu === 1 && username===user?.username && <form onSubmit={(e)=>saveconfig(e)} className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto flex flex-col items-end">
 				<div className="w-full flex gap-2"><p>Backup Email</p> {!editmail ? (<p className="bg-gray-300 rounded-lg border border-gray-400 pl-1 flex-1 text-gray-500">{mail || "None"}</p>) : (<input type="email" className="flex-1 bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400" value={mail} onChange={(e)=>setmail(e.target.value)}/>) } <SquarePen onClick={()=>seteditmail(!editmail)} className="cursor-pointer"/></div>
-				<div className="w-full flex items-center mt-4"><label>Enable 2FA</label> <label className=" ml-7 relative inline-flex items-center cursor-pointer"> <input type="checkbox" value={tfa} onChange={()=>settfa(!tfa)} className="sr-only peer"/> <div className="w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label></div>
+				<div className="w-full flex items-center mt-4 relative z-0"><label>Enable 2FA</label> <label className=" ml-7 relative inline-flex items-center cursor-pointer"> <input type="checkbox" checked={tfa} onChange={()=>settfa(!tfa)} className="sr-only peer"/> <div className=" relative w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label></div>
 				<div className="w-full my-2 flex gap-2"><p>Change password</p> <input value={pass} onChange={(e)=>setpass(e.target.value)} type="password" className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400"/></div>
 				{error && <p className="w-full text-xs text-red-500 bg-red-300 border border-red-500 m-1 rounded-md p-1 text-center">{error}</p>}
 				{conform && <div className="bg-green-300 m-1 p-1 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center"><Link href="/verconfig" className="text-teal-600 underline">Click here</Link> to conform your config details</div>}
