@@ -68,6 +68,7 @@ def saveconfig(username):
 		data = request.get_json(silent=True)
 		if not data:
 			return jsonify({"success": False, "error": "Invalid JSON"}), 400
+		print(data)
 		session = request.cookies.get("session_id")
 		if not session:
 			return jsonify({"error": "Unauthorized"}), 401
