@@ -109,10 +109,18 @@ export default function ProfilePage({username}){
 			seterror("Backup account required")
 			return
 		}
-		if (mail && (tfa || pass)){
+		if (mail && (tfa!=userdta?.tfa || pass)){
 			seterror("Only mail must be verified first")
+			conf.mail = mail
+		}else{
+			if(pass){
+				conf.pass = pass
+			}
+			if (tfa!=userdta?.tfa){
+				conf.tfa = tfa
+			}
 		}
-		const res = await fetch(`/api/user/${username}/saveconfig`)
+		const res = await fetch(`/api/user/${username}/saveconfig`, {method:'POST', headers:{'Content-Type': 'application/json',}, body:JSON.stringify(conf)})
 		const data = await res.json()
 		
 		if (data.error){
