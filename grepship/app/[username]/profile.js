@@ -173,8 +173,12 @@ export default function ProfilePage({username}){
 				{message && <div className="bg-green-300 m-1 p-1 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center">{message}</div>}
 				<input type="submit" value="submit" className="w-20 p-2 bg-green-500 cursor-pointer rounded-xl m-5"/>
 			</form>}
-			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
-
+			{menu === 2 && username===user?.username && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto flex justify-center itmes-center ">
+				<div className="h-45 w-76 bg-[#E8F0D8] border border-[#D5DFC2] p-5 rounded-3xl flex flex-col">
+					<h2 className="font-bold text-xl border-b border-gray-500 mb-5 pb-2">Are You Sure?</h2>
+					<p className="font-bold-400">You want to logout?</p>
+					<button className="bg-red-500 border border-red-700 w-full p-2 mt-auto rounded-xl font-bold text-[#ffffff] cursor-pointer">Logout</button>
+				</div>
                         </div>}
 		</div>
 	)
