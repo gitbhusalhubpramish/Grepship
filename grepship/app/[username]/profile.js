@@ -139,6 +139,9 @@ export default function ProfilePage({username}){
 			setmessage(data.message)
 		}
 	}
+	const logout = async () =>{
+		const res = await fetch("/api/auth/logout")
+	}
 	return (
 		<div className="pt-50 p-20 bg-[#FFF8E7] min-h-screen h-auto w-full flex overflow-auto gap-5">
 			{user?.username === username && (
@@ -177,7 +180,7 @@ export default function ProfilePage({username}){
 				<div className="h-45 w-76 bg-[#E8F0D8] border border-[#D5DFC2] p-5 rounded-3xl flex flex-col">
 					<h2 className="font-bold text-xl border-b border-gray-500 mb-5 pb-2">Are You Sure?</h2>
 					<p className="font-bold-400">You want to logout?</p>
-					<button className="bg-red-500 border border-red-700 w-full p-2 mt-auto rounded-xl font-bold text-[#ffffff] cursor-pointer">Logout</button>
+					<button onClick={()=>logout()} className="bg-red-500 border border-red-700 w-full p-2 mt-auto rounded-xl font-bold text-[#ffffff] cursor-pointer hover:bg-red-600">Logout</button>
 				</div>
                         </div>}
 		</div>

@@ -110,7 +110,7 @@ def login():
 
 
 
-@auth_bp.route("/logout", methods=["POST"])
+@auth_bp.route("/logout", methods=["POST", "GET"])
 
 def logout():
     try:
