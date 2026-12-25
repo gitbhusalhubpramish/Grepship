@@ -7,6 +7,8 @@ from utils.email import sendotp
 import secrets
 import json
 import traceback
+from PIL import Image
+from io import BytesIO
 
 usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
@@ -100,4 +102,27 @@ def saveconfig(username):
 		print(e)
 		return jsonify({"error": "something went wrong"}), 500
 
-
+@usr_bp(route="/<username>/pp", methodes=["POST"])
+def changepp(username):
+	try:
+		data = request.get_json(silent=True)
+		if not data:
+			return jsonify({"success": False, "error": "Invalid JSON"}), 400
+		session = request.cookies.get("session_id")
+		if not session:
+			return jsonify({"error": "Unauthorized"}), 401
+		currentusr = auth_user_by_session(session)
+		if username!=currentusr["username"]:
+			return jsonify({"error":"forbidden"}), 403
+		img = Image.open(data["pp"])
+		img = img.convert("RGBA")
+		img.thumbnail((400,400), Image.Resampling.LANCZOS)
+		output = BytesIO()
+		img.save(output, format="WEBP", quality=80, method=6)
+		output.seek(0)
+		
+		
+	except Exception as e:
+		traceback.print_exc()
+		print(e)
+		return jsonify({"error": "something went wrong"}), 500
