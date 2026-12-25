@@ -1,8 +1,9 @@
 "use client"
 import {useState, useEffect} from "react"
 import {notFound} from "next/navigation"
-import {UserPlus,Trash, SquarePen} from "lucide-react"
+import {UserPlus,Trash, SquarePen, Camera} from "lucide-react"
 import Link from "next/link"
+
 export default function ProfilePage({username}){
 	
 	const [userdta, setuserdta] = useState(null)
@@ -23,6 +24,8 @@ export default function ProfilePage({username}){
 	const [conform, setconform] = useState(false)
 	const [error, seterror] = useState("")
 	const [message, setmessage] = useState("")
+	const [pp, setpp] = useState("/default_profile.png")
+
 	
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -54,6 +57,7 @@ export default function ProfilePage({username}){
 			}
 			
 			setuserdta(data)
+			setpp(data.profile_pic)
 			if (data.bio){
 				setbio(data.bio)
 			}
@@ -153,7 +157,7 @@ export default function ProfilePage({username}){
 			)}
 			{(menu===0 || username!==user?.username) && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 				<div className="flex items-center">
-					<div className="w-20 h-20 m-5 overflow-hidden rounded-full"><img src={userdta?.profile_pic} alt="user"/></div>
+					<div className="w-20 h-20 m-5 overflow-hidden rounded-full relative group item-stretch">{username===user?.username && <label htmlFor="ppinp" className="absolute inset-0 hidden group-hover:flex items-center justify-center bg-black/40  rounded-full group-hover:cursor-pointer"><Camera/><input id="ppinp" type="file" className="hidden" accept=".png,.jpg,.jpeg,.webp,.gif" onChange={(e)=>setpp(e.target.value)}/></label>}<img src={pp} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
