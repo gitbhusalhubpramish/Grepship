@@ -4,6 +4,7 @@ from utils.auth import auth_user_by_session
 from utils.redis import redis_client
 from utils.security import hash_password, verify_password
 from utils.email import sendotp
+from utils.cloudinary import upload_pp
 import secrets
 import json
 import traceback
@@ -102,10 +103,10 @@ def saveconfig(username):
 		print(e)
 		return jsonify({"error": "something went wrong"}), 500
 
-@usr_bp(route="/<username>/pp", methodes=["POST"])
+@usr_bp.route("/<username>/pp", methods=["POST"])
 def changepp(username):
 	try:
-		data = request.get_json(silent=True)
+		data = request.files.get("pp")
 		if not data:
 			return jsonify({"success": False, "error": "Invalid JSON"}), 400
 		session = request.cookies.get("session_id")
@@ -114,13 +115,15 @@ def changepp(username):
 		currentusr = auth_user_by_session(session)
 		if username!=currentusr["username"]:
 			return jsonify({"error":"forbidden"}), 403
-		img = Image.open(data["pp"])
+		img = Image.open(data)
 		img = img.convert("RGBA")
 		img.thumbnail((400,400), Image.Resampling.LANCZOS)
 		output = BytesIO()
 		img.save(output, format="WEBP", quality=80, method=6)
 		output.seek(0)
-		
+		res = upload_pp(file, username)
+		mongo.db.users.update_one({"username":username}, {"$set":{"profile_pic":res["url"]}})
+		return {"success":True, "message":"image uploaded successfully"}, 200
 		
 	except Exception as e:
 		traceback.print_exc()
