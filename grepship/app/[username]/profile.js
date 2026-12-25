@@ -70,6 +70,9 @@ export default function ProfilePage({username}){
 		}
 		fetchdata()
 	},[username])
+	useEffect(()=>{
+		console.log(pp)
+	},[pp])
 	const addfriend = async ()=>{
 		const res = await fetch(`/api/search/addfriend?u=${username}`)
 		const data = await res.json()
@@ -157,7 +160,7 @@ export default function ProfilePage({username}){
 			)}
 			{(menu===0 || username!==user?.username) && <div className="flex-1 p-10 px-50 bg-[#ffffff] border border-[#e4dfc9] h-auto rounded-3xl min-h-full h-auto">
 				<div className="flex items-center">
-					<div className="w-20 h-20 m-5 overflow-hidden rounded-full relative group item-stretch">{username===user?.username && <label htmlFor="ppinp" className="absolute inset-0 hidden group-hover:flex items-center justify-center bg-black/40  rounded-full group-hover:cursor-pointer"><Camera/><input id="ppinp" type="file" className="hidden" accept=".png,.jpg,.jpeg,.webp,.gif" onChange={(e)=>setpp(e.target.value)}/></label>}<img src={pp} alt="user"/></div>
+					<div className="w-20 h-20 m-5 overflow-hidden rounded-full relative group item-stretch">{username===user?.username && <label htmlFor="ppinp" className="absolute inset-0 hidden group-hover:flex items-center justify-center bg-black/40  rounded-full group-hover:cursor-pointer"><Camera/><input id="ppinp" type="file" className="hidden" accept=".png,.jpg,.jpeg,.webp,.gif" onChange={(e)=>setpp(URL.createObjectURL(e.target.files[0]))}/></label>}<img src={pp} alt="user"/></div>
 					<div className="flex items-center flex-1 font-bold text-xl">{username}</div>
 					{username!==user?.username && <Link className="ml-auto cursor-pointer relative" href={`/inbox`}><UserPlus onClick={()=>addfriend()}/></Link>}
 				</div>
