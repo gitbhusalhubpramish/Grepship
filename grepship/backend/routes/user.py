@@ -148,6 +148,9 @@ def checkotp(username):
 			return jsonify({"success":False, "error":"OTP expired or not found"}), 410
 		conf = json.loads(conf)
 		if str(data["otp"]) == str(conf.get("otp")):
+			print(conf)
+			mongo.db.users.update_one({"username":username}, {"$set": {f"{cnf}":val for cnf, val in conf.items() if cnf!="otp"}})
+			redis_client.delete(f"config{username}")
 			return jsonify({"success":True}), 200
 		else:
 			return jsonify({"success":False, "error":"Invalid OTP"}), 409
