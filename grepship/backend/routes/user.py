@@ -158,4 +158,23 @@ def checkotp(username):
 	except Exception as e:
 		traceback.print_exc()
 		print(e)
-		return json({"error": "something went wrong"}), 500
+		return jsonify({"error": "something went wrong"}), 500
+
+@usr_bp.routes("/<username>/config")
+def config(username):
+	try:
+		session = request.cookies.get("session_id")
+		if not session:
+			return jsonify({"error": "unauthorized"}), 401
+		currentusr = auth_user_by_session(session)
+		if username!=currentusr["username"]:
+			return jsonify({"error": "forbidden"}), 403
+		conf = redis_client.get(f"config{username}")
+		if conf is None:
+			return jsonify({"config": False}), 200
+		else:
+			return jsonify({"config": True}), 200
+	except Exception as e:
+		traceback.print_exc()
+		print(e)
+		return jsonify({"error": "something went wrong"}), 500
