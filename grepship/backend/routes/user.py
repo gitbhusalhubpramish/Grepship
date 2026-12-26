@@ -140,7 +140,8 @@ def checkotp(username):
 		session = request.cookies.get("session_id")
 		if not session:
 			return jsonify({"error":"unauthorized"}), 401
-		if session.username!=username:
+		currentusr = auth_user_by_session(session)
+		if currentusr["username"]!=username:
 			return jsonify({"error": "forbidden"}), 403
 		conf = redis_client.get(f"config{username}")
 		if conf is None:
