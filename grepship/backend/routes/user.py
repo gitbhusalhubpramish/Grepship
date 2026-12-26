@@ -131,7 +131,7 @@ def changepp(username):
 		print(e)
 		return jsonify({"error": "something went wrong"}), 500
 
-usr_bp.route("/<username>/checkotp", methods=["POST"])
+@usr_bp.route("/<username>/checkotp", methods=["POST"])
 def checkotp(username):
 	try:
 		data = request.get_json(silent=True)
