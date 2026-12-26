@@ -169,6 +169,7 @@ export default function ProfilePage({username}){
 			seterror(data.error)
 		}
 		if (data.message){
+			setconform(true)
 			setmessage(data.message)
 		}
 	}
@@ -213,7 +214,7 @@ export default function ProfilePage({username}){
 				<div className="w-full flex items-center mt-4 relative z-0"><label>Enable 2FA</label> <label className=" ml-7 relative inline-flex items-center cursor-pointer"> <input type="checkbox" checked={tfa} onChange={()=>settfa(!tfa)} className="sr-only peer"/> <div className=" relative w-11 h-6 bg-gray-300 rounded-full peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div></label></div>
 				<div className="w-full my-2 flex gap-2"><p>Change password</p> <input value={pass} onChange={(e)=>setpass(e.target.value)} type="password" className="bg-gray-300 rounded-lg pl-1 focus:outline-none focus:border-gray-500 border border-gray-400"/></div>
 				{error && <p className="w-full text-xs text-red-500 bg-red-300 border border-red-500 m-1 rounded-md p-1 text-center">{error}</p>}
-				{conform && <div className="bg-green-300 m-1 p-1 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center"><Link href="./verconfig" className="text-teal-600 underline">Click here</Link> to conform your config details</div>}
+				{conform && <div className="bg-green-300 m-1 p-1 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center"><Link href={`/${username}/verconfig`} className="text-teal-600 underline">Click here</Link> to conform your config details</div>}
 				{message && <div className="bg-green-300 m-1 p-1 border border-green-500 text-green-600 rounded-lg w-full text-sm text-center">{message}</div>}
 				<input type="submit" value="submit" className="w-20 p-2 bg-green-500 cursor-pointer rounded-xl m-5"/>
 			</form>}
