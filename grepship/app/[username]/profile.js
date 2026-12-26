@@ -87,6 +87,15 @@ export default function ProfilePage({username}){
 			fetchdata()
 		}
 	},[selectedpp])
+	useEffect(()=>{
+		const fetchdata = async()=>{
+			const res = await fetch(`/api/user/${username}/config`)
+			if (res){
+				const data = await res.json()
+				setconform(data.config)
+			}
+		}
+	}, [username, user])
 	const addfriend = async ()=>{
 		const res = await fetch(`/api/search/addfriend?u=${username}`)
 		const data = await res.json()

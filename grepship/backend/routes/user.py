@@ -15,7 +15,7 @@ usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
 @usr_bp.route("/<username>")
 def getdata(username):
-	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1, "bio":1})
+	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1, "bio":1, "email":1})
 	if not user:
 		return jsonify({"error": "user not found"}), 404
 	friends = [friend["username"] for friend in user["friends"]]
@@ -160,7 +160,7 @@ def checkotp(username):
 		print(e)
 		return jsonify({"error": "something went wrong"}), 500
 
-@usr_bp.routes("/<username>/config")
+@usr_bp.route("/<username>/config")
 def config(username):
 	try:
 		session = request.cookies.get("session_id")
