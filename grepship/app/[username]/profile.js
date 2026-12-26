@@ -95,6 +95,9 @@ export default function ProfilePage({username}){
 				setconform(data.config)
 			}
 		}
+		if (username===user?.username){
+			fetchdata()
+		}
 	}, [username, user])
 	const addfriend = async ()=>{
 		const res = await fetch(`/api/search/addfriend?u=${username}`)
@@ -144,7 +147,7 @@ export default function ProfilePage({username}){
 		if (userdta?.email!== mail){
 			conf.mail = mail
 		}
-		if (mail && (tfa!=(userdta?.tfa || false) || pass)){
+		if ((mail!==userdta.email) && (tfa!=(userdta?.tfa || false) || pass)){
 			seterror("Only mail must be verified first")
 			conf.mail = mail
 		}else{

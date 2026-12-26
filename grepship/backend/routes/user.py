@@ -83,18 +83,22 @@ def saveconfig(username):
 			return jsonify({"error":"forbidden"}), 403
 		conf = {}
 		print(currentusr)
-		if data["mail"] and data["mail"]!= currentusr["email"]:
+		if "mail" in data and data["mail"]!= currentusr["email"]:
 			otp= secrets.randbelow(900000)+100000
-			redis_client.set(f"config{username}", json.dumps({"otp":otp, "email": data["mail"]}), ex=10*60*60)
+			redis_client.set(f"config{username}", json.dumps({"otp":otp, "dta": {"email":data["mail"]}}), ex=10*60*60)
 			sendotp(data["mail"], otp)
 			return jsonify({"message":"otp sent"}), 200
 		otp = secrets.randbelow(900000)+100000
 		if not currentusr["email"]:
 			return jsonify({"error": "Backup email required"}), 403
-		if data["tfa"] and data["tfa"] != currentusr["tfa"]:
-			conf["tfa"] = {"tfa": data.tfa}
-		if data["pass"] and verify_password(data["pass"], currentusr["password_hash"]):
-			conf["pass"] = {"password_hash": hash_password(data["pass"])}
+		if "tfa" in data and (data["tfa"] != currentusr["tfa"] if "tfa" in currentusr else True):
+			conf["tfa"] = data["tfa"]
+			print(conf)
+		if "pass" in data and not verify_password(data["pass"], currentusr["password_hash"]):
+			conf["password_hash"] = hash_password(data["pass"])
+			print(conf)
+		
+		print(conf)
 		if conf:
 			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60*60)
 		return jsonify({"success": True, "message": "otp sent"}), 200
@@ -149,7 +153,7 @@ def checkotp(username):
 		conf = json.loads(conf)
 		if str(data["otp"]) == str(conf.get("otp")):
 			print(conf)
-			mongo.db.users.update_one({"username":username}, {"$set": {f"{cnf}":val for cnf, val in conf.items() if cnf!="otp"}})
+			mongo.db.users.update_one({"username":username}, {"$set": {f"{cnf}":val for cnf,val in conf["dta"]}})
 			redis_client.delete(f"config{username}")
 			return jsonify({"success":True}), 200
 		else:
