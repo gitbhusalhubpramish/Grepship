@@ -85,7 +85,7 @@ def saveconfig(username):
 		print(currentusr)
 		if data["mail"] and data["mail"]!= currentusr["email"]:
 			otp= secrets.randbelow(900000)+100000
-			redis_client.set(f"configemail{username}", json.dumps({"otp":otp, "email": data["mail"]}), ex=10*60*60)
+			redis_client.set(f"config{username}", json.dumps({"otp":otp, "email": data["mail"]}), ex=10*60*60)
 			sendotp(data["mail"], otp)
 			return jsonify({"message":"otp sent"}), 200
 		otp = secrets.randbelow(900000)+100000
@@ -130,3 +130,27 @@ def changepp(username):
 		traceback.print_exc()
 		print(e)
 		return jsonify({"error": "something went wrong"}), 500
+
+usr_bp.route("/<username>/checkotp", methods=["POST"])
+def checkotp(username):
+	try:
+		data = request.get_json(silent=True)
+		if not data:
+			return jsonify({"error": "Invalid JSON", "success":False}), 400
+		session = request.cookies.get("session_id")
+		if not session:
+			return jsonify({"error":"unauthorized"}), 401
+		if session.username!=username:
+			return jsonify({"error": "forbidden"}), 403
+		conf = redis_client.get(f"config{username}")
+		if conf is None:
+			return jsonify({"success":False, "error":"OTP expired or not found"}), 410
+		conf = json.loads(conf)
+		if str(data["otp"]) == str(conf.get("otp")):
+			return jsonify({"success":True}), 200
+		else:
+			return jsonify({"success":False, "error":"Invalid OTP"}), 409
+	except Exception as e:
+		traceback.print_exc()
+		print(e)
+		return json({"error": "something went wrong"}), 500
