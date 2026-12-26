@@ -41,6 +41,8 @@ export default function ProfilePage({username}){
 			setuser(data.user)
 			if (!data.user.email){
 				seterror("Backup email required")
+			}else{
+				//setmail(data.user.email)
 			}
 			//console.log(user)
 		}

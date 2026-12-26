@@ -153,6 +153,7 @@ def checkotp(username):
 			redis_client.delete(f"config{username}")
 			return jsonify({"success":True}), 200
 		else:
+			redis_client.delete(f"config(username)")
 			return jsonify({"success":False, "error":"Invalid OTP"}), 409
 	except Exception as e:
 		traceback.print_exc()
