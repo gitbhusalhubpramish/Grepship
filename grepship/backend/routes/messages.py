@@ -96,13 +96,16 @@ def menu():
 	print(type(friends.get("friends")[0]))
 	print("f username:",list(f["username"] for f in friends.get("friends",[])))
 	friends_data = list(mongo.db.users.find({"username":{"$in": [f["username"] for f in friends.get("friends", [])]}}, {"_id":0, "username":1, "profile_pic":1}))
-	print(list(friends_data))
-	isreadmap= {f["username"]: f["isread"] for f in friends.get("friends", [])}
-	print(isreadmap)
-	for friend in friends_data:
-		friend["isread"] = isreadmap.get(friend["username"], False)
-	print(list(friends_data))
-	return jsonify(friends_data), 200
+	profile = {f["username"]: f.get("profile_pic", "/default_profile.png") for f in friends_data}
+	finaldata = [{**friend, "profile_pic": profile.get(friend["username"], "/default_profile.png")} for friend in friends.get("friends",[])]
+	print("final", finaldata)
+	//print(list(friends_data))
+	//isreadmap= {f["username"]: f["isread"] for f in friends.get("friends", [])}
+	//print(isreadmap)
+	//for friend in friends_data:
+	//	friend["isread"] = isreadmap.get(friend["username"], False)
+	//print(list(friends_data))
+	return jsonify(finaldata), 200
 
 @inb_bp.route("/<username>")
 def chat(username):
