@@ -101,6 +101,7 @@ def saveconfig(username):
 		print(conf)
 		if conf:
 			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60*60)
+		sendotp(currentusr["email"], otp)
 		return jsonify({"success": True, "message": "otp sent"}), 200
 	except Exception as e:
 		traceback.print_exc()
