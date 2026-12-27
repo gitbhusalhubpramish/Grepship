@@ -4,6 +4,7 @@ import {socket} from "@/lib/socket"
 import {SendHorizontal} from "lucide-react"
 
 export default function Inbox(){
+	const [user, setuser] = useState(null)
 	const [menu, setmenu] = useState([])
 	const [inbox, setinbox] = useState([])
 	const [option, setoption] = useState([])
@@ -37,7 +38,23 @@ export default function Inbox(){
 				console.log(error)
 			}
 		}
+		const fetchuser = async ()=>{
+			try{
+				const res = await fetch("/api/auth/me")
+				if (!res.ok){
+					console.log("err")
+					console.log(res)
+					return
+				}
+				const data = await res.json()
+				console.log(data)
+				setuser(data.user)
+			}catch (error){
+				console.log(error)
+			}
+		}
 		fetchdata()
+		fetchuser()
 	},[])
 	useEffect(()=>{
 		const fetchdata = async ()=>{
@@ -145,7 +162,7 @@ export default function Inbox(){
 							<div className="hidden  text-sm h-3 text-gray-500 group-hover:block text-center">{new Date(item.time).toLocaleString(undefined, {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}</div>
 
 						<div key={item._id || index} className={`flex items-center group ${item.sender===chat ? "" : "flex-row-reverse"} m-5`}>
-							<img src={inbox.profilepic} alt="user" className="h-10 w-10 rounded-full"/>
+							<img src={item?.sender===chat ? inbox?.profilepic : user?.profile_pic} alt="user" className="h-10 w-10 rounded-full"/>
 							<p className={`rounded-xlmax-w-2/3 m-2 bg-[#d3d3ce] rounded-md p-2 ${item.sender===chat? "rounded-bl-none" : "rounded-br-none"}`}>{item.message}</p>
 
 							{item.sender===chat && item.Isread===false ? <div className="h-1 w-1 bg-red-600 rounded-full"></div> : ""}
