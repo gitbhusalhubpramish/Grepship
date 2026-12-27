@@ -39,7 +39,7 @@ export default function Verconfig({username}){
 				<label htmlFor="pin" className="text-4xl w-full font-extrabold text-[#26351f] text-center">Enter your OTP</label>
 				<input id="pin" className="mt-5 m-2 pl-2 text-lg w-50 h-10 font-semibold font-['Courier_New',monospace] tracking-wide text-center border border-[#b5c49a] text-[#26351f] focus:outline-none bg-[#f4f7ed] rounded-lg"/>
 				{error && <p className="w-50 h-7 py-1 text-xs text-red-500 border border-red-500 bg-red-300  rounded-lg text-center">{error}</p>}
-				<input maxLngth={6} className="bg-green-500 h-10 p-2 w-50 rounded-xl mt-5" value="submit" type="submit"/>
+				<input maxLength={6} className="bg-green-500 h-10 p-2 w-50 rounded-xl mt-5" value="submit" type="submit"/>
 			</form>
 		</div>
 	</div>)

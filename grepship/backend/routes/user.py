@@ -83,9 +83,11 @@ def saveconfig(username):
 			return jsonify({"error":"forbidden"}), 403
 		conf = {}
 		print(currentusr)
+		if redis_client.get(f"config{username}"):
+			return jsonify({"error": "wait untill the previous expires"}), 429
 		if "mail" in data and data["mail"]!= currentusr["email"]:
 			otp= secrets.randbelow(900000)+100000
-			redis_client.set(f"config{username}", json.dumps({"otp":otp, "dta": {"email":data["mail"]}}), ex=10*60*60)
+			redis_client.set(f"config{username}", json.dumps({"otp":otp, "dta": {"email":data["mail"]}}), ex=10*60)
 			sendotp(data["mail"], otp)
 			return jsonify({"message":"otp sent"}), 200
 		otp = secrets.randbelow(900000)+100000
@@ -100,7 +102,7 @@ def saveconfig(username):
 		
 		print(conf)
 		if conf:
-			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60*60)
+			redis_client.set(f"config{username}", json.dumps({"otp": otp, "dta": conf}), ex=10*60)
 		sendotp(currentusr["email"], otp)
 		return jsonify({"success": True, "message": "otp sent"}), 200
 	except Exception as e:
