@@ -99,12 +99,12 @@ def menu():
 	profile = {f["username"]: f.get("profile_pic", "/default_profile.png") for f in friends_data}
 	finaldata = [{**friend, "profile_pic": profile.get(friend["username"], "/default_profile.png")} for friend in friends.get("friends",[])]
 	print("final", finaldata)
-	//print(list(friends_data))
-	//isreadmap= {f["username"]: f["isread"] for f in friends.get("friends", [])}
-	//print(isreadmap)
-	//for friend in friends_data:
-	//	friend["isread"] = isreadmap.get(friend["username"], False)
-	//print(list(friends_data))
+	#print(list(friends_data))
+	#isreadmap= {f["username"]: f["isread"] for f in friends.get("friends", [])}
+	#print(isreadmap)
+	#for friend in friends_data:
+	#	friend["isread"] = isreadmap.get(friend["username"], False)
+	#print(list(friends_data))
 	return jsonify(finaldata), 200
 
 @inb_bp.route("/<username>")
