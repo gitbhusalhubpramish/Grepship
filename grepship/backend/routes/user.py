@@ -15,7 +15,7 @@ usr_bp = Blueprint("user", __name__, url_prefix="/api/user")
 
 @usr_bp.route("/<username>")
 def getdata(username):
-	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1, "bio":1, "email":1})
+	user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1, "bio":1, "email":1, "tfa":1})
 	if not user:
 		return jsonify({"error": "user not found"}), 404
 	friends = [friend["username"] for friend in user["friends"]]
@@ -156,7 +156,7 @@ def checkotp(username):
 		conf = json.loads(conf)
 		if str(data["otp"]) == str(conf.get("otp")):
 			print(conf)
-			mongo.db.users.update_one({"username":username}, {"$set": {f"{cnf}":val for cnf,val in conf["dta"]}})
+			mongo.db.users.update_one({"username":username}, {"$set": {f"{cnf}":val for cnf,val in conf["dta"].items()}})
 			redis_client.delete(f"config{username}")
 			return jsonify({"success":True}), 200
 		else:
