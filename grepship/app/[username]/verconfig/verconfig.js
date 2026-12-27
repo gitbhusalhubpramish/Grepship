@@ -1,6 +1,8 @@
 "use client"
 import {useState, useEffect} from "react"
+import {useRouter} from "next/navigation"
 export default function Verconfig({username}){
+	const router = useRouter()
 	const [otp, setotp] = useState("")
 	const [error,seterror] = useState("")
 	useEffect(()=>{
@@ -22,7 +24,12 @@ export default function Verconfig({username}){
 		const res = await fetch(`/api/user/${username}/checkotp`)
 		const data = await res.json()
 		if (data.error){
-			seterror(data.error)
+			alert(data.error)
+			router.push(`/${username}`)
+		}
+		if (data.message){
+			alert(data.message)
+			router.push(`/${username}`)
 		}
 		
 	}
