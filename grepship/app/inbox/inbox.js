@@ -159,7 +159,7 @@ export default function Inbox(){
 		<div className="flex-1 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
 			{chat!==null && inbox ?(
 				<div className="flex h-full flex-col">
-					<div className="flex h-10 w-full border-b-1 border-grey-500 justify-center p-1"><img className="rounded-full h-full" src={inbox?.profilepic}/><p>{chat}</p><EllipsisVertical onClick={()=>setoption(!option)} className="ml-auto color-black cursor-pointer"/></div>
+					<div className="flex h-10 w-full border-b-1 border-grey-500 justify-center p-1"><img className="rounded-full h-full mr-1" src={inbox?.profilepic}/><p>{chat}</p><EllipsisVertical onClick={()=>setshowoption(!showoption)} className="ml-auto color-black cursor-pointer"/></div>
 					<div ref={chatref} className="w-full overflow-y-auto">{inbox?.message?.map((item,index) =>(
 						<div key={item._id||index} className="group">
 							<div className="hidden  text-sm h-3 text-gray-500 group-hover:block text-center">{new Date(item.time).toLocaleString(undefined, {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}</div>
@@ -184,6 +184,8 @@ export default function Inbox(){
 				) : <p className="flex h-full justify-center items-center">No chat selected</p>
 			}
 		</div>
-		<div className={`w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>more</div>
+		<showoption && option && <div className={`w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
+			<div className="w-full h-50 my-10 flex justify-center"><img className="w-50 h-50 " src={option.profile_pic}/></div>
+		</div>
 	</div>)
 }
