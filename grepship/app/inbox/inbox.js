@@ -1,7 +1,7 @@
 "use client"
 import {useEffect, useState, useRef} from "react"
 import {socket} from "@/lib/socket"
-import {SendHorizontal} from "lucide-react"
+import {SendHorizontal, EllipsisVertical} from "lucide-react"
 
 export default function Inbox(){
 	const [user, setuser] = useState(null)
@@ -148,16 +148,18 @@ export default function Inbox(){
 		<div className="w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 overflow-auto">
 			<div className="w-full h-10 mb-4 "><input className=" bg-[#FFEBC1] rounded-4xl w-full h-10 pl-3 border border-[#E4DFC9] focus:outline-none focus:border-[#E4DFD2] focus:bg-[#FFEFC5] focus:border-2" onChange={(e)=>setquery(e.target.value)} placeholder="Search"/></div>
 			{menu ? menu.map((item,index) =>(
-				<div onClick={(e)=>setchat(item.username)} className="hover:cursor-pointer rounded-3xl h-14 p-2 flex gap-3 items-center bg-[#FFF1CC] hover:bg-[#FFEBC0] border border-[#E4DFC9] mb-5" key={index}>
+				<div onClick={(e)=>setchat(item.username)} className={`hover:cursor-pointer rounded-3xl h-14 p-2 flex gap-3 items-center bg-[#FFF1CC] hover:bg-[#FFEBC0] border border-[#E4DFC9] mb-5 ${item.username===chat && "bg-[#ffeabf]"}`} key={index}>
 					<img className="h-10 rounded-full aspect-square" alt="user" src={item.profile_pic}/>
 					<p className="overflow-hidden flex-1 font-semibold">{item.username}</p>
-					{!item.isread ? <div className="bg-red-700 rounded-full w-2 h-2 mr-5 shrink-0"/> : <></>}
+					{!item.isread && chat !==item.username ? <div className="bg-red-700 rounded-full w-2 h-2 mr-5 shrink-0"/> : <></>}
+					{chat === item.username && <EllipsisVertical className="color-black"/>}
 				</div>
 			)) : <p className="h-full w-full items-center flex justify-center">No messages sent or recived</p>}
 		</div>
 		<div className="flex-1 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
 			{chat!==null ?(
 				<div className="flex h-full flex-col">
+					<div className="flex h-10 w-full border-b-1 border-grey-500">{chat}<EllipsisVertical onClick={()=>setoption(!option)} className="ml-auto color-black cursor-pointer"/></div>
 					<div ref={chatref} className="w-full overflow-y-auto">{inbox?.message?.map((item,index) =>(
 						<div key={item._id||index} className="group">
 							<div className="hidden  text-sm h-3 text-gray-500 group-hover:block text-center">{new Date(item.time).toLocaleString(undefined, {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}</div>
