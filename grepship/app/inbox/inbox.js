@@ -157,9 +157,9 @@ export default function Inbox(){
 			)) : <p className="h-full w-full items-center flex justify-center">No messages sent or recived</p>}
 		</div>
 		<div className="flex-1 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
-			{chat!==null ?(
+			{chat!==null && inbox ?(
 				<div className="flex h-full flex-col">
-					<div className="flex h-10 w-full border-b-1 border-grey-500">{chat}<EllipsisVertical onClick={()=>setoption(!option)} className="ml-auto color-black cursor-pointer"/></div>
+					<div className="flex h-10 w-full border-b-1 border-grey-500 justify-center p-1"><img className="rounded-full h-full" src={inbox?.profilepic}/><p>{chat}</p><EllipsisVertical onClick={()=>setoption(!option)} className="ml-auto color-black cursor-pointer"/></div>
 					<div ref={chatref} className="w-full overflow-y-auto">{inbox?.message?.map((item,index) =>(
 						<div key={item._id||index} className="group">
 							<div className="hidden  text-sm h-3 text-gray-500 group-hover:block text-center">{new Date(item.time).toLocaleString(undefined, {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}</div>
