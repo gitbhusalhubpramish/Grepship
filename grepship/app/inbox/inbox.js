@@ -7,7 +7,7 @@ export default function Inbox(){
 	const [user, setuser] = useState(null)
 	const [menu, setmenu] = useState([])
 	const [inbox, setinbox] = useState([])
-	const [option, setoption] = useState([])
+	const [option, setoption] = useState(null)
 	const [chat, setchat] = useState(null)
 	const [showoption, setshowoption] = useState(false)
 	const [msg, setmsg] = useState("")
@@ -185,8 +185,8 @@ export default function Inbox(){
 				) : <p className="flex h-full justify-center items-center">No chat selected</p>
 			}
 		</div>
-		{showoption && option && <div className={`w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
-			<div className="w-full h-50 my-10 flex justify-center"><img className="w-30 h-30 " alt="User" src={option.profilepic}/></div>
-		</div>}
+		{showoption && option ? <div className={`w-1/3 bg-[#FFFFFF] overflow-auto h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
+			<div className="w-full h-50 my-10 flex justify-center"><img className="w-30 h-30 rounded-full" alt="User" src={option.profile_pic}/></div>
+		</div> : ""}
 	</div>)
 }
