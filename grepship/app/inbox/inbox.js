@@ -95,8 +95,8 @@ export default function Inbox(){
 				const data = await res.json()
 				setinbox({"message":data.message.message, "profilepic": data.profile_pic.profile_pic})
 				console.log(inbox)
-				console.log(data)
-				const opres = await fetch(`/api/profile/${chat}`)
+				//console.log(data)
+				const opres = await fetch(`/api/user/${chat}`)
 				const opdata = await opres.json()
 				setoption(opdata)
 			} catch(error){
