@@ -20,7 +20,7 @@ def getdata(username):
 	if session and auth_user_by_session(session)["username"] == username:
 		user = mongo.db.users.find_one({"username":username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials":1, "bio":1, "email":1, "tfa":1})
 	else:
-		user = mongo.db.user.find_one({"username": username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials": 1, "bio": 1})
+		user = mongo.db.users.find_one({"username": username}, {"_id":0, "username":1, "profile_pic":1, "friends":1, "socials": 1, "bio": 1})
 	if not user:
 		return jsonify({"error": "user not found"}), 404
 	friends = [friend["username"] for friend in user["friends"]]

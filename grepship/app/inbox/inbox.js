@@ -98,6 +98,7 @@ export default function Inbox(){
 				//console.log(data)
 				const opres = await fetch(`/api/user/${chat}`)
 				const opdata = await opres.json()
+				console.log("opdata",opdata)
 				setoption(opdata)
 			} catch(error){
 				console.log(error)
@@ -152,14 +153,14 @@ export default function Inbox(){
 					<img className="h-10 rounded-full aspect-square" alt="user" src={item.profile_pic}/>
 					<p className="overflow-hidden flex-1 font-semibold">{item.username}</p>
 					{!item.isread && chat !==item.username ? <div className="bg-red-700 rounded-full w-2 h-2 mr-5 shrink-0"/> : <></>}
-					{chat === item.username && <EllipsisVertical className="color-black"/>}
+					{chat === item.username && <EllipsisVertical className="color-black" onClick={()=>setshowoption(!showoption)}/>}
 				</div>
 			)) : <p className="h-full w-full items-center flex justify-center">No messages sent or recived</p>}
 		</div>
 		<div className="flex-1 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5">
 			{chat!==null && inbox ?(
 				<div className="flex h-full flex-col">
-					<div className="flex h-10 w-full border-b-1 border-grey-500 justify-center p-1"><img className="rounded-full h-full mr-1" src={inbox?.profilepic}/><p>{chat}</p><EllipsisVertical onClick={()=>setshowoption(!showoption)} className="ml-auto color-black cursor-pointer"/></div>
+					<div className="flex h-10 w-full border-b-1 border-grey-500 justify-center p-1"><img className="aspect-square rounded-full h-full mr-1" src={inbox?.profilepic}/><p>{chat}</p><EllipsisVertical onClick={()=>setshowoption(!showoption)} className="ml-auto color-black cursor-pointer"/></div>
 					<div ref={chatref} className="w-full overflow-y-auto">{inbox?.message?.map((item,index) =>(
 						<div key={item._id||index} className="group">
 							<div className="hidden  text-sm h-3 text-gray-500 group-hover:block text-center">{new Date(item.time).toLocaleString(undefined, {year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"})}</div>
@@ -184,8 +185,8 @@ export default function Inbox(){
 				) : <p className="flex h-full justify-center items-center">No chat selected</p>
 			}
 		</div>
-		<showoption && option && <div className={`w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
-			<div className="w-full h-50 my-10 flex justify-center"><img className="w-50 h-50 " src={option.profile_pic}/></div>
-		</div>
+		{showoption && option && <div className={`w-1/3 bg-[#FFFFFF] h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
+			<div className="w-full h-50 my-10 flex justify-center"><img className="w-30 h-30 " alt="User" src={option.profilepic}/></div>
+		</div>}
 	</div>)
 }
