@@ -3,6 +3,7 @@ import {useState, useEffect} from "react"
 import {notFound} from "next/navigation"
 import {UserPlus,Trash, SquarePen, Camera} from "lucide-react"
 import Link from "next/link"
+import useRouter from "next/navigation"
 
 export default function ProfilePage({username}){
 	
@@ -52,8 +53,8 @@ export default function ProfilePage({username}){
 		const fetchdata= async ()=>{
 			const res = await fetch(`/api/user/${username}`)
 			const data = await res.json()
-			console.log(res)
-			console.log(data)
+			//console.log(res)
+			//console.log(data)
 			if (!res.ok){
 				console.log(res)
 				return

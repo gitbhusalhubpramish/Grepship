@@ -138,7 +138,7 @@ export default function Inbox(){
 					setinbox((prev)=> ({ ...prev, message:[...(prev?.message || []), {"reciver":chat, "message":msg, "time": time}]}))
 					setmsg("")
 					setinbox((prev)=>({...prev, message:prev.message.map(item=> ({...item, Isread:item.sender === chat ? true : item.Isread||false}))}))
-					setmenu((prev)=>[...prev.filter(item=>itme.username===chat), ...prev.filter(item=>item.username!==chat)])
+					setmenu((prev)=>[...prev.filter(item=>item.username===chat), ...prev.filter(item=>item.username!==chat)])
 				}
 			}
 		)
