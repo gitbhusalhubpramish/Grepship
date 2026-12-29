@@ -186,9 +186,15 @@ export default function Inbox(){
 			}
 		</div>
 		{showoption && option ? <div className={`w-1/3 bg-[#FFFFFF] overflow-auto h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
-			<div className="w-full h-50 my-10 flex justify-center"><img className="w-30 h-30 rounded-full" alt="User" src={option.profile_pic}/></div>
-			<div><p>{option.username}</p></div>
-			<div>{option.bio && <p>{bio}</p>}</div>
+			<div className="w-full h-30 my-10 flex justify-center"><img className="w-30 h-30 rounded-full" alt="User" src={option.profile_pic}/></div>
+			<div className="w-full"><p className="w-full text-center font-semibold">{option.username}</p></div>
+			<div>{option.bio && <p>{option.bio}</p>}</div>
+			<div className="border-t-1 border-gray-300 p-5">{option.socials && Object.keys(option.socials).length>0 ? Object.entries(option.socials).map(([key,value])=>(
+				<div key={key} className="w-full flex items-center h-14"><img src={`https://www.google.com/s2/favicons?domain=${new URL(value.includes("://") ? value : `http://${value}`).hostname}&sz=10`} className="h-10 w-10 rounded-lg mr-1"/> <p>{key}</p></div>
+			))
+			:
+			<div>{option.username} doesn't have any social account linked</div>
+			}</div>
 			
 		</div> : ""}
 	</div>)
