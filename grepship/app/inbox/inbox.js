@@ -187,6 +187,9 @@ export default function Inbox(){
 		</div>
 		{showoption && option ? <div className={`w-1/3 bg-[#FFFFFF] overflow-auto h-full border-1 border-[#e4dfc9] rounded-3xl p-5 ${showoption ? "" : "hidden"}`}>
 			<div className="w-full h-50 my-10 flex justify-center"><img className="w-30 h-30 rounded-full" alt="User" src={option.profile_pic}/></div>
+			<div><p>{option.username}</p></div>
+			<div>{option.bio && <p>{bio}</p>}</div>
+			
 		</div> : ""}
 	</div>)
 }
